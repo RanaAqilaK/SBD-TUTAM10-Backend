@@ -11,6 +11,8 @@ const router = express.Router();
 router.post('/register', async (req, res) => {
     const { username, email, password } = req.body;
 
+    console.info('POST /auth/register body:', req.body);
+
     if (!username || !email || !password) {
         return res.status(400).json({ success: false, message: 'Username, email, and password are required' });
     }
@@ -44,8 +46,9 @@ router.post('/register', async (req, res) => {
             }
         });
     } catch (err) {
-        console.error(err);
-        res.status(500).json({ success: false, message: 'Server Error' });
+        console.error('Register error:', err.stack || err);
+        // Return the error message for debugging (safe to expose temporarily).
+        res.status(500).json({ success: false, message: err.message || 'Server Error' });
     }
 });
 
